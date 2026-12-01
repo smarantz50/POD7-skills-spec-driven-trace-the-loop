@@ -29,7 +29,7 @@ to check your work.
 
 ## Gaps
 
-- **Scenario with no automated evidence:**
-- **Why it matters:**
-- **Unconfirmed capability:**
-- **Who could confirm it:**
+- **Scenario with no automated evidence:** 003-US4-AS2 (THEN the queue supervisor is alerted)
+- **Why it matters:** If nobody checks it, an unassigned expedited appeal could pass half its window with no supervisor alert and risk a missed deadline.
+- **Unconfirmed capability:** Another system must actually deliver the alert requests, because the first slice only returns them and sends no messages.
+- **Who could confirm it:** Engineering lead, Operations Platform
