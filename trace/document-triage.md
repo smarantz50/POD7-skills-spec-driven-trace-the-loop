@@ -19,13 +19,13 @@ to check your work.
 
 | Link | What you found |
 | --- | --- |
-| Intent | |
-| Requirement | |
-| Scenario | |
-| Feature | |
-| Code | |
-| Evidence | |
-| Not proven by the evidence | |
+| Intent | Brief prompt: "Time prior-authorization requests and appeals; flag expedited ones; alert at half the window." |
+| Requirement | 003-FR-016: alert the supervisor when half a window passes unassigned, and the on-call queue when expedited documents arrive outside business hours (the feature also tags @003-FR-014, which covers the clock starting at receipt) |
+| Scenario | 003-US4-AS3: an expedited appeal received at 11:40 p.m. on a Saturday is classified; its clock starts at 11:40 p.m. and the on-call queue is notified |
+| Feature | features/document-triage.feature, "An expedited weekend appeal keeps its original clock" (tags @003-US4-AS3 @003-FR-014; Then step checks the clock start) |
+| Code | src/document-triage.js, triageDocument: for timed types (prior-authorization, appeal-or-grievance) sets clockStartsAt to receivedAt and priority to "expedited" when the document is expedited |
+| Evidence | npm run test:bdd -- --tags @003-US4-AS3: 1 scenario (1 passed) |
+| Not proven by the evidence | That the on-call queue is notified. The spec's THEN promises both the 11:40 p.m. clock start and an on-call notification, but the test only asserts clockStartsAt equals the receipt time and priority is "expedited"; nothing asserts or implements a notification |
 
 ## Gaps
 
